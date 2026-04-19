@@ -64,6 +64,7 @@ const schemes = [
   },
 ];
 
+// ── Render ──────────────────────────────────────────────────
 function renderSchemes(data) {
   document.getElementById('schemesGrid').innerHTML = data.map(s => `
     <div class="scheme-card">
@@ -95,21 +96,38 @@ function renderSchemes(data) {
   `).join('');
 }
 
+// ── Filter ──────────────────────────────────────────────────
 function filterSchemes(type, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderSchemes(type === 'all' ? schemes : schemes.filter(s => s.category === type));
 }
 
+// ── Apply Modal उघडणे ───────────────────────────────────────
 function applyScheme(name) {
   document.getElementById('applyTitle').textContent = `Apply for: ${name}`;
   openModal('apply');
 }
 
-function submitApplication() {
+// ── ✅ Submit — MongoDB ला save होईल ────────────────────────
+async function submitApplication() {
+  const inputs = document.querySelectorAll('#modal-apply input');
+  const body = {
+    schemeName:  document.getElementById('applyTitle').textContent.replace('Apply for: ', ''),
+    fullName:    inputs[0].value.trim(),
+    aadhaar:     inputs[1].value.trim(),
+    bankAccount: inputs[2].value.trim(),
+    landHolding: parseFloat(inputs[3].value) || 0,
+  };
+
+  if (!body.fullName || !body.aadhaar || !body.bankAccount) {
+    return showToast('⚠️ Please fill all required fields.');
+  }
+
+  const { ok, data } = await apiCall('/schemes/apply', 'POST', body);
   closeModal('apply');
-  showToast('✅ Application submitted! Track status in your dashboard.');
+  showToast(ok ? '✅ Application submitted & saved to database!' : `❌ ${data.message}`);
 }
 
+// ── Page load वर render करा ─────────────────────────────────
 renderSchemes(schemes);
-

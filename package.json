@@ -2,34 +2,23 @@
   "name": "krishi-darpan",
   "version": "1.0.0",
   "description": "Krishi Darpan - Farmer Web Portal",
-  "main": "server/index.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "nodemon server/index.js",
-    "seed": "node server/seed.js"
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.6.1",
-    "express": "^4.22.1",
-    "express-validator": "^7.0.1",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.23.0"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Gayatrimhase021/smart-farmer-website.git"
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.23.0"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Gayatrimhase021/smart-farmer-website/issues"
-  },
-  "homepage": "https://github.com/Gayatrimhase021/smart-farmer-website#readme"
+  "type": "commonjs"
 }

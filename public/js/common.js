@@ -2,7 +2,7 @@
 
 // ===== API BASE URL =====
 // Change this to your server URL if deployed
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'https://smart-farmer-website.onrender.com/api';
 
 // ===== TOAST =====
 function showToast(msg) {
