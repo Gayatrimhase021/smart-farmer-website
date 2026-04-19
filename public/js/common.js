@@ -2,14 +2,14 @@
 
 // ===== API BASE URL =====
 // Change this to your server URL if deployed
-const API_BASE = 'http://localhost:3000/api';
+const API_BASE = 'http://localhost:5000/api';
 
 // ===== TOAST =====
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+  setTimeout(() => t.classList.remove('show'), 5000);
 }
 
 // ===== MODALS =====
